@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Element</title>
+</head>
+
+<body>
+    <!--  -->
+    
+    <form action="/action-page.php">
+        <p>
+            What is your name?: <input type="text" maxlength="25" placeholder="enter your name">
+        </p>
+
+        <p>
+            Username: <input type="text" maxlength="25" placeholder="enter your username">
+        </p>
+
+        <p>
+            Password: <input type="password" placeholder="enter your password">
+        </p>
+
+        <p>
+            Select Favorite color
+        </p>
+        <!--  -->
+
+        <input type="checkbox" name="blue"  id="blue"> Blue
+        <input type="checkbox" name="Red"> Red
+        <input type="checkbox" name="Black"> Black
+        <p>
+            file upload <input type="file">
+        </p>
+        
+        <!--  -->
+        <label for="Cars">Please pick your preffered ride: </label>
+        <select name="cars" id="Cars" >
+            <option value="Toyota">Toyota</option>
+            <option value="Benz">Benz</option>
+            <option value="Bmw">BMW</option>
+            <option value="toyota">lexus</option>
+            <option value="toyota">Gwagon</option>
+            <option value="toyota">Audi</option>
+            <option value="toyota">Honda</option>
+             <input type="submit"><br>
+            
+             <p>
+                <label for="email"> Enter your email</label>
+                <input type="email" placeholder="example@gmail.com">
+             </p>
+             <p>
+                <label for="Url"> Enter your Url</label>
+                <input type="Url" placeholder="https//.www.google.com">
+             </p>
+
+             <p><br>
+                <label for="comment"> comment </label>
+                <br>
+                <textarea name="Text Area" id="comment" rows="2" cols="25" placeholder="please enter your comment"></textarea>
+             </p>
+            
+             <p>
+                <fieldset>
+                    <legend>
+                        Contact Details
+                    </legend>
+                   <label for="Name">Name </label> 
+                   <input type="Name"><br>
+
+                   <label for="Phone Number">Phone No</label>
+                   <input type="phone number"><br>
+
+                    <label for="Email">Email</label>
+                     <input type="email"><br>
+                     <input type="submit">
+                </fieldset>
+
+             </p>
+             <p>
+                <fieldset>
+                    <legend>
+                        Your Review
+                    </legend>
+
+                    <label for="Cars">How did you hear about us?:</label>
+                    <select name="about us" id="About Us">
+                    <option value="Wikipedia">Wikipedia</option>
+                    <option value="Wikipedia">Google</option>
+                    <option value="Wikipedia">Facebook</option>
+                    <option value="Wikipedia">Onlyfans</option>
+                     </select>
+                     <br>
+                     <br>
+                    <input type="radio" name="Yes"  id="Yes"> Yes
+                    <input type="radio" name="No" id="No"> No
+                    <input type="radio" name="Maybe" id="Maybe"> Maybe
+                    <br>
+                    <br>
+                    <label for="comment"> Comment </label>
+                    <br>
+                    <textarea name="Text Area" id="Comment" rows="5" cols="40"></textarea>
+                    <br>
+                    <input type="checkbox" name="Yes"> Sign me up for email
+                    <br>
+                    <br>
+                    <input type="submit" value="Submit Review">
+
+                    
+
+
+
+                </fieldset>
+             </p>
+       
+
+
+    
+    
+        
+    
+    
+
+    
+
+
+    </form>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>You're Invited!</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#f97316;
+      --muted:#94a3b8;
+      --white:#ffffff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#071029 0%, #05203a 100%);
+      color:var(--white);
+      padding:28px;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .badge{
+      background:linear-gradient(90deg,var(--accent),#fb923c);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      letter-spacing:0.4px;
+    }
+    h1{
+      margin:0;
+      font-size:1.5rem;
+      line-height:1.1;
+    }
+    p.lead{ color:var(--muted); margin:8px 0 18px; }
+    .details{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .detail{
+      background:rgba(255,255,255,0.02);
+      padding:12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .detail strong{ display:block; margin-bottom:6px; color:var(--white); }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      border: none;
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:#111827;
+    }
+    .btn-outline{
+      background:transparent;
+      color:var(--white);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    form.rsvp{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    input[type="text"], input[type="email"], select{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:transparent;
+      color:var(--white);
+      min-width:180px;
+    }
+    .note{ color:var(--muted); font-size:0.9rem; margin-top:12px; }
+    footer{ margin-top:18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:0.9rem;}
+    /* mobile */
+    @media (max-width:560px){
+      .details{ grid-template-columns:1fr; }
+      header{ align-items:flex-start; gap:12px; }
+    }
+    /* print */
+    @media print {
+      body{background:white;color:black}
+      .card{box-shadow:none;border:0;background:transparent}
+      .badge,.btn{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="document" aria-labelledby="invite-title">
+    <header>
+      <div class="badge" aria-hidden="true">You're Invited</div>
+      <div>
+        <h1 id="invite-title">Sam's Summer Bash — Backyard BBQ & Drinks</h1>
+        <p class="lead">Join us for food, music, and good vibes. Bring a friend — the more, the merrier!</p>
+      </div>
+    </header>
+
+    <section class="details" aria-label="Event details">
+      <div class="detail">
+        <strong>When</strong>
+        Sat, August 23 · 4:00 PM — 10:00 PM
+      </div>
+      <div class="detail">
+        <strong>Where</strong>
+        123 Cedar Lane, Denver, CO (backyard) — parking on Elm St.
+      </div>
+      <div class="detail">
+        <strong>Hosts</strong>
+        Sam & Alex
+      </div>
+      <div class="detail">
+        <strong>What to bring</strong>
+        BYOB, lawn chair/blanket. If you'd like, bring a side or dessert to share.
+      </div>
+    </section>
+
+    <div class="actions">
+      <!-- RSVP button opens an email client with prefilled subject -->
+      <a class="btn btn-primary" href="mailto:organizer@example.com?subject=RSVP%20-%20Sam%27s%20Summer%20Bash&body=Hi%20Sam%2C%0A%0AI%20plan%20to%20attend%20the%20party.%0A%0AThanks%2C%0A%5BYour%20Name%5D">RSVP via Email</a>
+
+      <!-- Print / Save button -->
+      <button class="btn btn-outline" onclick="window.print()">Print Invitation</button>
+    </div>
+
+    <form class="rsvp" id="rsvpForm" onsubmit="return handleRsvp(event)" aria-label="RSVP form">
+      <input type="text" id="rsvpName" placeholder="Your name" required />
+      <input type="email" id="rsvpEmail" placeholder="Your email" required />
+      <select id="rsvpAttending" required>
+        <option value="">Will you attend?</option>
+        <option value="yes">Yes — I'll be there</option>
+        <option value="no">No — sorry</option>
+        <option value="maybe">Maybe</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Send RSVP</button>
+      <div id="rsvpMessage" role="status" aria-live="polite" style="margin-left:8px"></div>
+    </form>
+
+    <p class="note">Questions? Contact Sam at <a href="mailto:organizer@example.com">organizer@example.com</a>.</p>
+
+    <footer>
+      <div>Hosted by Sam & Alex</div>
+      <div>♻️ Please be kind to the environment — bring reusable cups if possible.</div>
+    </footer>
+  </div>
+
+  <script>
+    function handleRsvp(e){
+      e.preventDefault();
+      const name = document.getElementById('rsvpName').value.trim();
+      const email = document.getElementById('rsvpEmail').value.trim();
+      const attending = document.getElementById('rsvpAttending').value;
+      const msg = document.getElementById('rsvpMessage');
+
+      if(!name || !email || !attending){
+        msg.textContent = 'Please complete all fields.';
+        return false;
+      }
+
+      // This example only shows a local confirmation.
+      // Replace with fetch(...) to send to your server or Google Forms if you want real storage.
+      msg.textContent = `Thanks ${name}! Your RSVP (${attending}) has been recorded.`;
+      msg.style.color = 'lightgreen';
+
+      // reset form after a short delay
+      setTimeout(()=> {
+        e.target.reset();
+        msg.textContent = '';
+      }, 3000);
+      return false;
+    }
+  </script>
+</body>
+</html>

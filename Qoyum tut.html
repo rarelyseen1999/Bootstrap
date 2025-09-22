@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<head>
+<body>
+ <style>
+
+    *{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* 1.Class Selector (.container)*/
+    .container {
+        border: 5px dashed blue ;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* 2. ID selector (#first-container)*/
+    #first-container {
+        background-color: rgba(255, 0, 119, 0.334);
+    }
+
+    /* 3. Child selector (div > p)*/
+    div > p.second-container {
+      font-size: 30px;  
+    }
+    div > p {
+        color: brown;
+    }
+    /* 4.type selector {p}*/
+    p{
+        line-height: 20px;
+        text-align: center;
+    }
+ </style>   
+</body>
+</head>
+<body>
+    <!--Div 1 with ID-->
+    <div class="container" id="first-container">
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil assumenda numquam vero animi modi vel laboriosam laudantium, porro dignissimos saepe provident, perferendis earum aliquam deleniti veritatis repudiandae recusandae quaerat optio?</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda est eum tempora. Temporibus facilis inventore architecto eligendi fugiat, doloremque obcaecati earum asperiores officia officiis dolorem. Praesentium dolor unde fugiat doloremque.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda est eum tempora. Temporibus facilis inventore architecto eligendi fugiat, doloremque obcaecati earum asperiores officia officiis dolorem. Praesentium dolor unde fugiat doloremque.</p>
+    </div>
+
+</body>
+</html>
